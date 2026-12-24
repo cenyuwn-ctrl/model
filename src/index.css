@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@theme inline {
+  --color-background: #f2f7fc;
+  --color-foreground: #12293f;
+  --color-card: #ffffff;
+  --color-card-foreground: #1c3651;
+  --color-primary: #2b7de9;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e6f0fb;
+  --color-secondary-foreground: #3a5b78;
+  --color-muted: #eef4fb;
+  --color-muted-foreground: #6d879f;
+  --color-accent: #38bdf8;
+  --color-accent-foreground: #06283d;
+  --color-border: #d9e6f2;
+  --color-ring: #2b7de9;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #f2f7fc;
+  color: #12293f;
+  font-family: 'Inter', 'Noto Serif SC', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); opacity: 0.5; }
+  100% { transform: translateY(460px); opacity: 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(43, 125, 233, 0.35); }
+  50% { box-shadow: 0 0 24px 2px rgba(43, 125, 233, 0.25); }
+}
+
+@keyframes data-flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96%, 99% { opacity: 0.5; }
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.float-anim { animation: float 4s ease-in-out infinite; }
+.glow-anim { animation: glow-pulse 3s ease-in-out infinite; }
+.spin-slow { animation: spin-slow 12s linear infinite; }
+.data-flicker { animation: data-flicker 6s ease-in-out infinite; }
+.slide-up { animation: slide-up 0.5s ease-out forwards; }
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(43, 125, 233, 0.14);
+  box-shadow: 0 6px 20px -12px rgba(20, 60, 110, 0.28);
+}
+
+.cyan-glow {
+  text-shadow: 0 2px 14px rgba(43, 125, 233, 0.25);
+}
+
+.scan-line {
+  animation: scan-line 3.4s ease-in-out infinite;
+}
+
+.model-container {
+  perspective: 1200px;
+}
+
+.model-inner {
+  transform: rotateX(6deg) rotateY(-3deg);
+  transform-style: preserve-3d;
+}
+
+.wave-bar {
+  animation: wave 1.2s ease-in-out infinite;
+}
+
+/* 3D 模型热点 */
+.hotspot {
+  --dot: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.hotspot-dot {
+  position: relative;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 9999px;
+  background: #2b7de9;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(43, 125, 233, 0.5);
+  flex-shrink: 0;
+}
+
+.hotspot-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid rgba(43, 125, 233, 0.5);
+  animation: hotspot-ping 1.8s ease-out infinite;
+}
+
+@keyframes hotspot-ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.hotspot-label {
+  font: 500 11px/1 'Inter', sans-serif;
+  color: #12293f;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  border: 1px solid #d9e6f2;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(20, 60, 110, 0.18);
+  transition: transform 0.15s ease;
+}
+
+.hotspot:hover .hotspot-label,
+.hotspot:active .hotspot-label {
+  transform: scale(1.06);
+}
+
+/* 未被模型遮挡时才显示（model-viewer 会切换该属性） */
+.hotspot[data-visibility="hidden"] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}

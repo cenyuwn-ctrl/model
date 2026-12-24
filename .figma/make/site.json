@@ -1,0 +1,10 @@
+{
+  "description": "Explore scenic spots with an interactive 3D model and digital avatar, offering personalized AI-guided tours for an enhanced visitor experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
